@@ -1,0 +1,20 @@
+  type Query {
+    Pizza(id:Int): [pizzas]
+  }
+
+type pizzas{
+    piz_id: Int!,
+    piz_name: String!,
+    piz_origin: String,
+    piz_state: Boolean!,
+    ingredients: [ingredients]
+}
+
+type ingredients{
+    ing_id: Int!,
+    ing_name: String!,
+    ing_calories: Float!,
+    ing_state: Boolean!,
+    pi_portion: Float
+}
+
