@@ -1,20 +1,45 @@
-  type Query {
-    Pizza(id:Int): [pizzas]
-  }
+type Query {
+  Pizza(id:Int): [pizzas]
+}
+
+type Mutation{
+  createPizza(pizza:inputPizza): pizzas
+  updatePizza(pizza: inputPizzaUpdate): pizzas
+  deletePizza(piz_id: Int!): pizzas
+}
 
 type pizzas{
-    piz_id: Int!,
-    piz_name: String!,
-    piz_origin: String,
-    piz_state: Boolean!,
-    ingredients: [ingredients]
+    piz_id: Int!
+    piz_name: String!
+    piz_origin: String
+    piz_state: Boolean!
+    piz_total_calories: Float
+    ingredients: [pizzaIngredients]
 }
 
 type ingredients{
-    ing_id: Int!,
-    ing_name: String!,
-    ing_calories: Float!,
-    ing_state: Boolean!,
-    pi_portion: Float
+    ing_id: Int!
+    ing_name: String!
+    ing_calories: Float!
+    ing_state: Boolean!
 }
 
+type pizzaIngredients{
+    ing_id: Int!
+    ing_name: String!
+    pi_portion: Float!
+    ing_calories: Float!
+    ing_state: Boolean!
+}
+
+input inputPizza{
+    piz_name: String!
+    piz_origin: String
+}
+
+input inputPizzaUpdate{
+    piz_id: Int!
+    piz_name: String!
+    piz_origin: String
+    piz_state: Boolean!
+}
